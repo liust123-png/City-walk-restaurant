@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>步行餐厅</title>
+  <meta name="description" content="先选城市，再按步行 5 分钟或 10 分钟推荐附近餐厅。胡志明市收录米其林指南 2026。">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <p class="refresh" role="note">餐厅名录每年都会变，尤其是米其林指南，请每年核对一次。已收录的胡志明市数据是 2026 年版指南，截至 2026-12-03。</p>
+  <div class="wrap">
+    <header class="top">
+      <p class="brand">步行餐厅</p>
+      <h1>先选城市，再按步行找店</h1>
+      <p class="lede">输入城市后，用街道、坐标、当前定位或地图上的针，找出步行能到的餐厅。只有步行，不含公交或开车。</p>
+    </header>
+    <main class="layout solo" id="layout">
+      <div class="steps">
+        <section class="panel" id="step-city" aria-labelledby="step-city-title">
+          <p class="step-kicker">第一步</p>
+          <h2 id="step-city-title">选择城市</h2>
+          <form id="city-form">
+            <label for="city-input">城市名称</label>
+            <input id="city-input" name="city" type="text" autocomplete="off" enterkeyhint="search" placeholder="例如胡志明市、上海、广岛" required>
+            <div class="actions">
+              <button class="primary" type="submit">查看这座城市</button>
+            </div>
+          </form>
+          <div id="city-suggestions" class="chips"></div>
+          <div id="city-status"></div>
+        </section>
+        <section class="panel" id="step-place" hidden aria-labelledby="step-place-title">
+          <p class="step-kicker">第二步</p>
+          <h2 id="step-place-title">位置和步行时间</h2>
+          <div class="radius" role="group" aria-label="步行时间">
+            <button type="button" id="walk-5" aria-pressed="true">
+              <strong>步行 5 分钟</strong>
+              <span>约 400 米</span>
+            </button>
+            <button type="button" id="walk-10" aria-pressed="false">
+              <strong>步行 10 分钟</strong>
+              <span>约 800 米</span>
+            </button>
+          </div>
+          <p class="walk-note">只按步行估算，不用公交、驾车或混合方式。默认 5 分钟，可以改成 10 分钟。</p>
+          <form id="place-form">
+            <label for="place-input">街道、简短描述，或粘贴坐标</label>
+            <input id="place-input" name="place" type="text" autocomplete="off" enterkeyhint="search" placeholder="例如 Lý Tự Trọng，或 10.7769, 106.7009">
+            <div class="row">
+              <button class="primary" type="submit">查找位置</button>
+              <button class="ghost" type="button" id="geo-btn">使用当前定位</button>
+            </div>
+          </form>
+          <div id="place-status" class="status"></div>
+          <div id="geo-choices" class="choices"></div>
+          <div id="drop-zone" class="drop-zone">可以把带定位信息的照片拖到这里。地图截图通常没有坐标；读不到位置时，请粘贴坐标，或在地图上钉一颗针。</div>
+        </section>
+      </div>
+      <section class="results" id="results" hidden aria-live="polite">
+        <div id="map" role="application" aria-label="餐厅地图，点击可钉下你的位置"></div>
+        <p id="coord-note" class="coord-note"></p>
+        <div class="legend">
+          <span><i class="swatch star"></i>一星</span>
+          <span><i class="swatch bib"></i>必比登</span>
+          <span><i class="swatch rec"></i>推荐</span>
+          <span><i class="swatch me"></i>你的位置</span>
+        </div>
+        <div class="list-head">
+          <div>
+            <h2 id="list-title">这座城市的餐厅</h2>
+            <p id="list-sub"></p>
+          </div>
+          <button class="ghost" type="button" id="toggle-all" hidden>查看全部</button>
+        </div>
+        <div id="list" class="cards"></div>
+      </section>
+    </main>
+    <footer class="site-foot">
+      <p>作者：刘胜涛（Liu Shengtao，胜涛）</p>
+      <p>地图数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 贡献者。街道定位使用 Nominatim，不需要密钥。定位失败时请粘贴坐标或在地图上钉针。</p>
+    </footer>
+  </div>
+  <script src="assets/logic.js"></script>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

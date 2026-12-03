@@ -1,0 +1,27 @@
+{
+  "cities": [
+    {
+      "id": "ho-chi-minh-city",
+      "file": "ho-chi-minh-city.json",
+      "name": "胡志明市",
+      "nameEn": "Ho Chi Minh City",
+      "aliases": [
+        "胡志明",
+        "胡志明市",
+        "西贡",
+        "西貢",
+        "Saigon",
+        "Sai Gon",
+        "HCMC",
+        "HCM",
+        "Ho Chi Minh",
+        "Ho Chi Minh City",
+        "Hồ Chí Minh",
+        "TP.HCM",
+        "TP HCM"
+      ],
+      "source": "michelin",
+      "sourceLabel": "米其林指南与必比登"
+    }
+  ]
+}
